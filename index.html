@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Currículo </title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        /* CABEÇALHO */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-photo img {
+            width: 110px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-left: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* SEÇÕES */
+        h2 {
+            color: #2c3e50;
+            font-size: 16px;
+            border-left: 5px solid #2c3e50;
+            padding: 5px 10px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background-color: #f8f9fa;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .job-title {
+            font-weight: bold;
+            color: #2c3e50;
+            display: block;
+            font-size: 15px;
+        }
+
+        .job-date {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-style: italic;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 20px;
+        }
+
+        /* BOTÃO */
+        .btn-pdf {
+            display: block;
+            width: 250px;
+            margin: 30px auto;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-pdf:hover {
+            background-color: #219150;
+            transform: scale(1.05);
+        }
+
+        /* --- RESPONSIVIDADE (MOBILE) --- */
+        @media (max-width: 600px) {
+            .container {
+                margin: 0;
+                padding: 20px;
+                border-radius: 0;
+            }
+
+            .header-container {
+                flex-direction: column-reverse; /* Foto no topo no celular */
+                text-align: center;
+            }
+
+            .header-photo img {
+                margin-left: 0;
+                margin-bottom: 15px;
+                width: 120px;
+                height: 140px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr; /* Lista de habilidades em coluna única */
+            }
+
+            .btn-pdf {
+                width: 80%;
+            }
+        }
+
+        /* --- AJUSTES PARA IMPRESSÃO --- */
+        @media print {
+            body { background-color: white; }
+            .container { 
+                box-shadow: none; 
+                margin: 0; 
+                width: 100%;
+                padding: 0; 
+            }
+            .btn-pdf { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="curriculo">
+    <div class="header-container">
+        <div class="header-text">
+            <h1>Coloque seu nome aqui</h1>
+            <div class="contact-info">
+                Coloque sua cidade e estado e endereço<br>
+                <strong>Tel:</strong> seu telefone | <strong>Email:</strong> seu email<br>
+                <strong>Objetivo:</strong> Coloque seu objetivo profissional aqui
+            </div>
+        </div>
+        <div class="header-photo">
+            <img src="minha foto.jpg" alt="Foto de Perfil">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Resumo Profissional</h2>
+        <p style="font-size: 14px; margin: 0; text-align: justify;">
+            Seu resumo profissional deve destacar suas principais competências, 
+            experiências e objetivos de carreira. Mencione sua formação técnica, 
+            habilidades em desenvolvimento de sistemas e experiência prévia em 
+            ambientes industriais. Enfatize sua capacidade de trabalhar em equipe, 
+            organizar prazos e se comunicar efetivamente. 
+            Adapte o texto para refletir suas aspirações profissionais e o 
+            valor que você pode agregar a uma empresa.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Formação Acadêmica</h2>
+        <div style="margin-bottom: 10px;">
+            <span class="job-title">Sua Formação</span>
+            <span class="job-date">Curso em andamento</span>
+            <ul style="font-size: 14px;">
+                <li>Informações sobre o curso</li>
+            </ul>
+            </div>
+        <div>
+            <span class="job-title">Escolaridade</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Experiência Profissional</h2>
+        
+        <div style="margin-bottom: 15px;">
+            <span class="job-title">Empresa 1</span>
+            <span class="job-date">Periodo – Periodo</span>
+            <ul>
+                <li>Descrição da experiência</li>
+                <li>Atividades realizadas</li>
+            </ul>
+        </div>
+
+        <div>
+            <span class="job-title">Empresa 2</span>
+            <span class="job-date">Periodo – Periodo</span>
+            <ul>
+                <li>Descrição da experiência</li>
+                <li>Atividades realizadas</li>
+                </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Principais Habilidades(Soft Skills)</h2>
+        <div class="skills-grid">
+            <ul>
+                <li>Habilidade 1</li>
+                <li>Habilidade 2</li>
+            </ul>
+            <ul>
+                <li>Habilidade 3</li>
+                <li>Habilidade 4</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<button class="btn-pdf" onclick="window.print()">Salvar como PDF / Imprimir</button>
+
+</body>
+</html>
